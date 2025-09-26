@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="jumbotron bg-light p-4 rounded">
+            <h1><i class="fas fa-tachometer-alt"></i> Tableau de Bord</h1>
+            <p class="lead">Bienvenue <strong>{{ user.username }}</strong> ({{ user.user_type|capitalize }})</p>
+            <p class="text-muted">Région: {{ user.region or 'Non spécifiée' }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body text-center">
+                <i class="fas fa-seedling fa-2x mb-2"></i>
+                <h5>Produits Actifs</h5>
+                <h3>{{ stats.products_count }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-line fa-2x mb-2"></i>
+                <h5>Revenus</h5>
+                <h3>{{ stats.revenue }} DT</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body text-center">
+                <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+                <h5>Ventes</h5>
+                <h3>{{ stats.sales_count }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body text-center">
+                <i class="fas fa-star fa-2x mb-2"></i>
+                <h5>Notation</h5>
+                <h3>{{ stats.rating }}/5</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-rocket"></i> Accès Rapide</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('products') }}" class="btn btn-success">
+                        <i class="fas fa-store"></i> Marketplace
+                    </a>
+                    <a href="{{ url_for('market') }}" class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i> Market Insights
+                    </a>
+                    <a href="{{ url_for('trending') }}" class="btn btn-warning">
+                        <i class="fas fa-fire"></i> Cultures Tendances
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        {% if user.user_type == 'farmer' %}
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5><i class="fas fa-tractor"></i> Mes Cultures</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <strong>🍅 Tomates</strong> - 100kg disponibles
+                    </div>
+                    <div class="list-group-item">
+                        <strong>🌾 Blé dur</strong> - 500kg disponibles
+                    </div>
+                    <div class="list-group-item">
+                        <strong>🫒 Olives</strong> - 200kg disponibles
+                    </div>
+                </div>
+                <button class="btn btn-outline-success mt-2 w-100">
+                    + Gérer mes cultures
+                </button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-bell"></i> Alertes & Actualités</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-success">
+                    <i class="fas fa-arrow-up"></i> 
+                    <strong>Forte demande:</strong> Tomates bio cette semaine
+                </div>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> 
+                    <strong>Nouveaux acheteurs:</strong> 5 acheteurs dans votre région
+                </div>
+                <div class="alert alert-warning">
+                    <i class="fas fa-cloud-sun"></i> 
+                    <strong>Météo:</strong> Temps favorable pour les récoltes
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-pie"></i> Statistiques Rapides</h5>
+            </div>
+            <div class="card-body">
+                <p>📈 <strong>Performance mensuelle:</strong> +15% de ventes</p>
+                <p>💰 <strong>Revenu moyen:</strong> 2,540 DT/mois</p>
+                <p>⭐ <strong>Satisfaction clients:</strong> 94%</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

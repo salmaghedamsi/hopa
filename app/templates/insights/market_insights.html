@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-chart-line"></i> Market Insights</h1>
+    <a href="{{ url_for('trending') }}" class="btn btn-success">
+        <i class="fas fa-fire"></i> Voir les tendances
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-bar"></i> Analyse des Prix par Culture</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="priceChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-trophy"></i> Top 5 Cultures</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    {% for insight in insights %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <strong>{{ insight.crop_type }}</strong>
+                            <span class="badge bg-success">{{ insight.trending_score }}/100</span>
+                        </div>
+                        <small>Prix: {{ insight.average_price }} DT • {{ insight.region }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-map-marker-alt"></i> Analyse Régionale</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <strong>Sfax:</strong> Forte demande en tomates (+15%)
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Béja:</strong> Production céréalière stable
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Tozeur:</strong> Croissance des dattes premium
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-bell"></i> Alertes Marché</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    <strong>Pénurie prévue:</strong> Tomates la semaine prochaine
+                </div>
+                <div class="alert alert-success">
+                    <i class="fas fa-arrow-up"></i> 
+                    <strong>Opportunité:</strong> Demande forte en produits bio
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('priceChart').getContext('2d');
+const priceChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Tomates', 'Blé dur', 'Dattes', 'Olives', 'Agrumes'],
+        datasets: [{
+            label: 'Prix moyen (DT/kg)',
+            data: [2.5, 1.8, 15.0, 8.5, 3.2],
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.8)',
+                'rgba(54, 162, 235, 0.8)',
+                'rgba(255, 206, 86, 0.8)',
+                'rgba(75, 192, 192, 0.8)',
+                'rgba(153, 102, 255, 0.8)'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Prix (DT)'
+                }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

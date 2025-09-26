@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-fire"></i> Cultures Tendances</h1>
+    <a href="{{ url_for('market') }}" class="btn btn-primary">
+        <i class="fas fa-arrow-left"></i> Retour aux Insights
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5><i class="fas fa-trophy"></i> Top 5 Cultures du Moment</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    {% for crop in trending_data %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1">
+                                    {% if crop.crop == 'Tomates' %}🍅
+                                    {% elif crop.crop == 'Blé dur' %}🌾
+                                    {% elif crop.crop == 'Dattes' %}🌴
+                                    {% elif crop.crop == 'Olives' %}🫒
+                                    {% elif crop.crop == 'Agrumes' %}🍊
+                                    {% else %}🌱{% endif %}
+                                    {{ crop.crop }}
+                                </h5>
+                                <p class="mb-1">
+                                    <strong>Prix:</strong> {{ crop.price }} DT/kg | 
+                                    <strong>Demande:</strong> 
+                                    <span class="badge bg-{% if crop.demand == 'high' %}success{% else %}warning{% endif %}">
+                                        {{ crop.demand }}
+                                    </span> | 
+                                    <strong>Tendance:</strong> 
+                                    <span class="badge bg-{% if crop.trend == 'up' %}danger{% else %}info{% endif %}">
+                                        {{ crop.trend }}
+                                    </span>
+                                </p>
+                                <small class="text-success">
+                                    <i class="fas fa-chart-line"></i> Croissance: {{ crop.growth }}
+                                </small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-primary fs-6">{{ loop.index }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique des tendances -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-line"></i> Évolution des Prix</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="trendChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <!-- Recommandations -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-lightbulb"></i> Recommandations</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-success">
+                    <strong>💡 Tomates:</strong> Excellente opportunité d'investissement
+                </div>
+                <div class="alert alert-info">
+                    <strong>💡 Dattes:</strong> Marché en croissance constante
+                </div>
+                <div class="alert alert-warning">
+                    <strong>💡 Olives:</strong> Demande internationale forte
+                </div>
+            </div>
+        </div>
+
+        <!-- Analyse par région -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5><i class="fas fa-map-marker-alt"></i> Zones Porteuses</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <strong>Sfax:</strong> Leader tomates
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Tozeur:</strong> Spécialité dattes
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Béja:</strong> Céréales qualité
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Sousse:</strong> Marché diversifié
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Actions rapides -->
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-bolt"></i> Actions Rapides</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-success">
+                        <i class="fas fa-download"></i> Exporter données
+                    </button>
+                    <button class="btn btn-outline-primary">
+                        <i class="fas fa-bell"></i> Recevoir alertes
+                    </button>
+                    <a href="{{ url_for('products') }}" class="btn btn-outline-warning">
+                        <i class="fas fa-shopping-cart"></i> Acheter maintenant
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Section analyse détaillée -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-bar"></i> Analyse Détailée par Culture</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for crop in trending_data %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>{{ crop.crop }}</h6>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-success" style="width: {{ loop.index * 20 }}%">
+                                        Score: {{ 80 + loop.index * 4 }}/100
+                                    </div>
+                                </div>
+                                <small>
+                                    📈 Potentiel: Élevé | 
+                                    💰 Rentabilité: {{ ['Bonne', 'Très bonne', 'Excellente', 'Exceptionnelle', 'Maximale'][loop.index0] }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Graphique des tendances
+const trendCtx = document.getElementById('trendChart').getContext('2d');
+const trendChart = new Chart(trendCtx, {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin'],
+        datasets: [
+            {
+                label: 'Tomates (DT/kg)',
+                data: [2.0, 2.1, 2.3, 2.4, 2.5, 2.6],
+                borderColor: 'rgb(255, 99, 132)',
+                backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                tension: 0.3
+            },
+            {
+                label: 'Dattes (DT/kg)',
+                data: [12.0, 13.0, 14.0, 14.5, 15.0, 15.2],
+                borderColor: 'rgb(255, 205, 86)',
+                backgroundColor: 'rgba(255, 205, 86, 0.1)',
+                tension: 0.3
+            },
+            {
+                label: 'Blé dur (DT/kg)',
+                data: [1.6, 1.7, 1.75, 1.8, 1.8, 1.82],
+                borderColor: 'rgb(54, 162, 235)',
+                backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                tension: 0.3
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: false,
+                title: {
+                    display: true,
+                    text: 'Prix (DT/kg)'
+                }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

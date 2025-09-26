@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center"><i class="fas fa-sign-in-alt"></i> Connexion</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Nom d'utilisateur</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Mot de passe</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" name="remember" class="form-check-input">
+                        <label class="form-check-label">Se souvenir de moi</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </button>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <!-- ⬇️ CORRIGÉ : url_for('register') sans 'auth.' -->
+                    <a href="{{ url_for('register') }}">Créer un nouveau compte</a>
+                </div>
+
+                <div class="mt-4 p-3 bg-light rounded">
+                    <h6><i class="fas fa-info-circle"></i> Comptes de test :</h6>
+                    <p><strong>Agriculteur :</strong> farmer1 / farmer123</p>
+                    <p><strong>Acheteur :</strong> buyer1 / buyer123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
